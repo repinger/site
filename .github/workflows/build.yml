@@ -1,11 +1,11 @@
 name: Build and Push Docker Image
 
-on: 
+on:
+  workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main, dns]
   schedule:
-    - cron: 0 0 * * 0
+    - cron: 0 0 * * 1
 
 jobs:
   build:
@@ -26,9 +26,26 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
-      - name: Build and push Docker image
+      - name: Date versioning
+        id: date_versioning
+        run: echo "DATE_VERSION=$(date +'%Y%m%d%H%M%S')" >> $GITHUB_OUTPUT
+
+      - name: Build and push main web Docker image
+        if: github.ref_name == 'main'
         uses: docker/build-push-action@v7
         with:
           context: .
           push: true
-          tags: repinger/main-webpage:latest
+          tags: |
+            repinger/main-webpage:latest
+            repinger/main-webpage:${{ steps.date_versioning.outputs.DATE_VERSION }}
+
+      - name: Build and push DNS web Docker image
+        if: github.ref_name == 'dns'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: |
+            repinger/dns-webpage:latest
+            repinger/dns-webpage:${{ steps.date_versioning.outputs.DATE_VERSION }}
