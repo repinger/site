@@ -7,7 +7,6 @@ framed = true
 My stuff:
 
 * [Ad-blocking DNS](https://dns.repinger.com)
-* [Files](https://files.repinger.com)
 
 ---
 
