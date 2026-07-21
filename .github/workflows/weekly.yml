@@ -1,0 +1,53 @@
+name: Build and Push Docker Image weekly
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: 0 0 * * 1  
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [main, dns]
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.branch }}
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Date versioning
+        id: date_versioning
+        run: echo "DATE_VERSION=$(date +'%Y%m%d%H%M%S')" >> $GITHUB_OUTPUT
+
+      - name: Build and push main web Docker image
+        if: matrix.branch == 'main'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: |
+            repinger/main-webpage:latest
+            repinger/main-webpage:${{ steps.date_versioning.outputs.DATE_VERSION }}
+
+      - name: Build and push DNS web Docker image
+        if: matrix.branch == 'dns'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: |
+            repinger/dns-webpage:latest
+            repinger/dns-webpage:${{ steps.date_versioning.outputs.DATE_VERSION }}

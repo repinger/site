@@ -4,8 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main, dns]
-  schedule:
-    - cron: 0 0 * * 1
 
 jobs:
   build:
@@ -28,18 +26,7 @@ jobs:
         id: date_versioning
         run: echo "DATE_VERSION=$(date +'%Y%m%d%H%M%S')" >> $GITHUB_OUTPUT
 
-      - name: Build and push main web Docker image
-        if: github.ref_name == 'main'
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          push: true
-          tags: |
-            repinger/main-webpage:latest
-            repinger/main-webpage:${{ steps.date_versioning.outputs.DATE_VERSION }}
-
-      - name: Build and push DNS web Docker image
-        if: github.ref_name == 'dns'
+      - name: Build and push dns web Docker image
         uses: docker/build-push-action@v7
         with:
           context: .
