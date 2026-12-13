@@ -62,6 +62,19 @@ sdns://BAMAAAAAAAAADjEwMy4xNTcuMjYuMTExIGpQYrDReNVW8WOxOxsPGUNdAliCkcx1WJ3-5usRy
 sdns://BAMAAAAAAAAAIVsyMDAxOjQ3MDozNjozZmM6MDpmZWVkOmRhZDpiMDU1XSBqUGKw0XjVVvFjsTsbDxlDXQJYgpHMdVid_ubrEcjVwxBkbnMucmVwaW5nZXIuY29t
 ```
 
+## DNSCrypt
+Port 5443/{tcp,udp}
+
+### IPv4 stamp
+```
+sdns://AQMAAAAAAAAAFDEwMy4xNTEuMTQwLjEzOTo1NDQzIK3xSJPBhUylF7pI4B2C37DBFMCFCHpUXtlHnmOeTMmYIDIuZG5zY3J5cHQtY2VydC5kbnMucmVwaW5nZXIuY29t
+```
+
+### IPv6 stamp
+```
+sdns://AQMAAAAAAAAAJlsyMDAxOjQ3MDozNjozZmM6MDpmZWVkOmRhZDpiMDU1XTo1NDQzIK3xSJPBhUylF7pI4B2C37DBFMCFCHpUXtlHnmOeTMmYIDIuZG5zY3J5cHQtY2VydC5kbnMucmVwaW5nZXIuY29t
+```
+
 ## Why no *plain* DNS?
 
 Mainly due to [transparent DNS proxies](https://dnsleaktest.com/what-is-transparent-dns-proxy.html); a simple trick that will workaround the issue is to change the serving-port other than 53/{tcp,udp}.
