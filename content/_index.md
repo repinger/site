@@ -18,12 +18,12 @@ tls://dns.repinger.com / dns.repinger.com
 
 ### IPv4 stamp
 ```
-sdns://AwMAAAAAAAAADjEwMy4xNTcuMjYuMTExIGpQYrDReNVW8WOxOxsPGUNdAliCkcx1WJ3-5usRyNXDFGRucy5yZXBpbmdlci5jb206ODUz
+sdns://AwMAAAAAAAAACzQzLjE1Ni4wLjc4ABRkbnMucmVwaW5nZXIuY29tOjg1Mw
 ```
 
 ### IPv6 stamp
 ```
-sdns://AwMAAAAAAAAAIVsyMDAxOjQ3MDozNjozZmM6MDpmZWVkOmRhZDpiMDU1XSBqUGKw0XjVVvFjsTsbDxlDXQJYgpHMdVid_ubrEcjVwxRkbnMucmVwaW5nZXIuY29tOjg1Mw
+sdns://AwMAAAAAAAAAJlsyYTExOjZjNzpmMDc6MWIyOmJmMjA6ODUxNjplYWJhOjc5M2JdABRkbnMucmVwaW5nZXIuY29tOjg1Mw
 ```
 
 ## DNS over HTTPS/{2,3} (DoH)
@@ -36,12 +36,12 @@ https://dns.repinger.com/dns-query
 
 ### IPv4 stamp
 ```
-sdns://AgMAAAAAAAAADjEwMy4xNTcuMjYuMTExIGpQYrDReNVW8WOxOxsPGUNdAliCkcx1WJ3-5usRyNXDFGRucy5yZXBpbmdlci5jb206NDQzCi9kbnMtcXVlcnk
+sdns://AgMAAAAAAAAACzQzLjE1Ni4wLjc4ABRkbnMucmVwaW5nZXIuY29tOjQ0MwovZG5zLXF1ZXJ5
 ```
 
 ### IPv6 stamp
 ```
-sdns://AgMAAAAAAAAAIVsyMDAxOjQ3MDozNjozZmM6MDpmZWVkOmRhZDpiMDU1XSBqUGKw0XjVVvFjsTsbDxlDXQJYgpHMdVid_ubrEcjVwxBkbnMucmVwaW5nZXIuY29tCi9kbnMtcXVlcnk
+sdns://AgMAAAAAAAAAJlsyYTExOjZjNzpmMDc6MWIyOmJmMjA6ODUxNjplYWJhOjc5M2JdABRkbnMucmVwaW5nZXIuY29tOjQ0MwovZG5zLXF1ZXJ5
 ```
 
 ## DNS over QUIC (DoQ)
@@ -54,12 +54,12 @@ quic://dns.repinger.com
 
 ### IPv4 stamp
 ```
-sdns://BAMAAAAAAAAADjEwMy4xNTcuMjYuMTExIGpQYrDReNVW8WOxOxsPGUNdAliCkcx1WJ3-5usRyNXDFGRucy5yZXBpbmdlci5jb206ODUz
+sdns://BAMAAAAAAAAACzQzLjE1Ni4wLjc4ABRkbnMucmVwaW5nZXIuY29tOjg1Mw
 ```
 
 ### IPv6 stamp
 ```
-sdns://BAMAAAAAAAAAIVsyMDAxOjQ3MDozNjozZmM6MDpmZWVkOmRhZDpiMDU1XSBqUGKw0XjVVvFjsTsbDxlDXQJYgpHMdVid_ubrEcjVwxBkbnMucmVwaW5nZXIuY29t
+sdns://BAMAAAAAAAAAJlsyYTExOjZjNzpmMDc6MWIyOmJmMjA6ODUxNjplYWJhOjc5M2JdABRkbnMucmVwaW5nZXIuY29tOjg1Mw
 ```
 
 ## DNSCrypt
@@ -67,12 +67,12 @@ Port 5443/{tcp,udp}
 
 ### IPv4 stamp
 ```
-sdns://AQMAAAAAAAAAFDEwMy4xNTEuMTQwLjEzOTo1NDQzIK3xSJPBhUylF7pI4B2C37DBFMCFCHpUXtlHnmOeTMmYIDIuZG5zY3J5cHQtY2VydC5kbnMucmVwaW5nZXIuY29t
+sdns://AQMAAAAAAAAAEDQzLjE1Ni4wLjc4OjU0NDMgrfFIk8GFTKUXukjgHYLfsMEUwIUIelRe2UeeY55MyZggMi5kbnNjcnlwdC1jZXJ0LmRucy5yZXBpbmdlci5jb20
 ```
 
 ### IPv6 stamp
 ```
-sdns://AQMAAAAAAAAAJlsyMDAxOjQ3MDozNjozZmM6MDpmZWVkOmRhZDpiMDU1XTo1NDQzIK3xSJPBhUylF7pI4B2C37DBFMCFCHpUXtlHnmOeTMmYIDIuZG5zY3J5cHQtY2VydC5kbnMucmVwaW5nZXIuY29t
+sdns://AQMAAAAAAAAAK1syYTExOjZjNzpmMDc6MWIyOmJmMjA6ODUxNjplYWJhOjc5M2JdOjU0NDMgrfFIk8GFTKUXukjgHYLfsMEUwIUIelRe2UeeY55MyZggMi5kbnNjcnlwdC1jZXJ0LmRucy5yZXBpbmdlci5jb20
 ```
 
 ## Why no *plain* DNS?
