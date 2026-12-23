@@ -42,6 +42,32 @@ jobs:
             repinger/main-webpage:latest
             repinger/main-webpage:${{ steps.date_versioning.outputs.DATE_VERSION }}
 
+      - name: Set up Hugo
+        if: matrix.branch == 'main'
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: 'latest'
+          extended: true
+
+      - name: Build static site
+        if: matrix.branch == 'main'
+        run: |
+          git submodule update --init
+          hugo
+
+      - name: Upload static files to Cloudflare R2
+        if: matrix.branch == 'main'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          aws s3 rm --recursive s3://${{ secrets.R2_BUCKET }} \
+            --endpoint-url https://${{ secrets.R2_ACCOUNT_ID }}.eu.r2.cloudflarestorage.com
+
+          aws s3 cp --recursive public/ s3://${{ secrets.R2_BUCKET }} \
+            --endpoint-url https://${{ secrets.R2_ACCOUNT_ID }}.eu.r2.cloudflarestorage.com 
+
       - name: Build and push DNS web Docker image
         if: matrix.branch == 'dns'
         uses: docker/build-push-action@v7
